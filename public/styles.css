@@ -621,3 +621,77 @@ body {
 .stage.s4 .credit--inline { opacity: .85; transition-delay: .6s; }
 .stage.s4 .credit--inline:hover { opacity: 1; }
 .tag .logo-fallback--brar { font-size: clamp(11px, 3vmin, 14px); letter-spacing: .1em; }
+
+/* =========================================================
+   Countdown (card) + "Starting in X days" reminder (landing)
+   ========================================================= */
+.countdown {
+  margin: 0 auto 14px;
+  padding: 10px 10px 11px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #14523a, var(--green-800));
+  box-shadow: inset 0 0 0 1px rgba(201,162,75,.55), 0 6px 14px -8px rgba(10,44,30,.6);
+  color: var(--gold-300);
+}
+.countdown__label {
+  margin: 0 0 8px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: 18px;
+  line-height: 1.2;
+  color: #f7ecd0;
+}
+.countdown__label, .reminder { font-variant-numeric: lining-nums; }
+.countdown__label strong { font-style: normal; font-weight: 600; color: var(--gold-300); }
+.countdown__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.countdown__unit {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 5px 0 4px;
+  border-radius: 6px;
+  background: rgba(255,250,242,.07);
+  border: 1px solid rgba(201,162,75,.3);
+}
+.countdown__num {
+  font: 600 22px/1.1 "Jost", system-ui, sans-serif;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.countdown__txt {
+  margin-top: 1px;
+  font-size: 10px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--gold-300);
+}
+.countdown[data-phase="live"] .countdown__grid,
+.countdown[data-phase="after"] .countdown__grid { display: none; }
+.countdown[data-phase="live"] .countdown__label,
+.countdown[data-phase="after"] .countdown__label { margin: 0; }
+
+.reminder {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--safe-b) + 122px);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(21px, 5.8vw, 28px);
+  color: #f7e3a8;
+  text-shadow: 0 2px 8px rgba(0,0,0,.55), 0 0 18px rgba(10,44,30,.8);
+  transition: opacity .3s ease;
+}
+.reminder[hidden] { display: none; }
+.reminder::before, .reminder::after {
+  content: "\2726";
+  font-style: normal;
+  font-size: .55em;
+  vertical-align: middle;
+  color: var(--gold-500);
+  margin: 0 .55em;
+}
+.stage.s1 .reminder { opacity: 0; }
+@media (max-height: 560px) and (orientation: landscape) {
+  .reminder { bottom: calc(var(--safe-b) + 100px); font-size: 20px; }
+}
